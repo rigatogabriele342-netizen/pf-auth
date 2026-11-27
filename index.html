@@ -18,7 +18,9 @@ p{margin:8px 0}
 <main>
   <h1 id="t">Autorizzazione completata</h1>
   <p id="m">Torna all'app Portafoglio per finire il collegamento.</p>
-  <a class="btn" id="go" href="#">Torna all'app</a>
+  <a class="btn" id="go" href="#">Torna all'app</a><br>
+  <button id="cp" style="margin-top:12px;padding:10px 18px;border-radius:10px;border:2px solid #0b0c0b;background:transparent;font:600 15px system-ui">Copia link</button>
+  <p id="cpm" style="font-size:13px"></p>
   <p style="font-size:13px;margin-top:22px;opacity:.75">Questa pagina non salva nulla: passa solo il codice temporaneo all'app sul tuo telefono.</p>
 </main>
 <script>
@@ -38,6 +40,7 @@ p{margin:8px 0}
   go.href=isAndroid?('intent://auth?'+qs+'#Intent;scheme=portafoglio;package=it.gabriele.portafoglio;end'):('portafoglio://auth?'+qs);
   setTimeout(function(){location.href=go.href},400);
 })();
+document.getElementById('cp').onclick=function(){var t=location.href;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){document.getElementById('cpm').textContent='Copiato: incollalo in Portafoglio → Impostazioni → Banche.'},function(){prompt('Copia questo link',t)})};
 </script>
 </body>
 </html>
